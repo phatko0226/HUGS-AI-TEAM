@@ -1,0 +1,23 @@
+[Unit]
+Description=HUGS public candle observations
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+DynamicUser=yes
+StateDirectory=hugs-observer
+WorkingDirectory=/var/lib/hugs-observer
+ExecStart=/usr/bin/python3 -B /opt/hugs-observer/observe.py
+TimeoutStartSec=225
+MemoryMax=192M
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+UMask=0077

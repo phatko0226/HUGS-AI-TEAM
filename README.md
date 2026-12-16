@@ -12,6 +12,10 @@ HUGS AI TEAM은 YouTube, 네이버 블로그, TikTok, Instagram, Threads를 잇�
 | 한 원본을 여러 채널로 확장하는 방법 | [제작 운영 가이드](docs/production.md) |
 | 작업 카드, 게시 점검표, 회고 양식 | [템플릿](templates/README.md) |
 
+## 연구 프로젝트
+
+[HUGS Quant · 공개 시세 연구](quant/README.md)에서 마감봉 수집 코드와 관측 기준, 설치 및 검증 절차를 확인할 수 있습니다.
+
 ## 제작 분야
 
 | 분야 | 시작점 |

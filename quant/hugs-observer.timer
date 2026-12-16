@@ -1,0 +1,11 @@
+[Unit]
+Description=Observe closed candles and retry missing batches
+
+[Timer]
+OnBootSec=60
+OnUnitInactiveSec=60
+AccuracySec=5
+Unit=hugs-observer.service
+
+[Install]
+WantedBy=timers.target

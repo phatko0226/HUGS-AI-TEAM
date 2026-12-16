@@ -1,0 +1,7 @@
+observations.sqlite*
+observer-cloud.yaml
+__pycache__/
+*.csv
+.env*
+*.pem
+*.key
