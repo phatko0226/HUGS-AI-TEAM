@@ -44,12 +44,12 @@ def turn(seq,t,bar):
     return out
 
 def is_open(t):
-    # UTC proxy. The US opens an hour earlier in October.
+    # UTC proxy. The US opens an hour earlier in September and October.
     dt=datetime.fromtimestamp(t/1000,UTC)
     minute=dt.hour*60+dt.minute
-    return any(start<=minute<start+120 for start in (0,480,810 if dt.month==10 else 870))
+    return any(start<=minute<start+120 for start in (0,480,810 if dt.month in (9,10) else 870))
 
-def feed(root,sym,start,end):
+def feed(root,sym,start,end,alternate=None):
     a=read(root,sym,'1m');f=read(root,sym,'5m');h=read(root,sym,'1H')
     rates={int(k):float(v) for k,v in json.loads((root/(sym+'_rates.json')).read_text()).items()}
     assert set(range(start,end,8*H))<=rates.keys()
@@ -95,9 +95,13 @@ def feed(root,sym,start,end):
             limit=min(end,(day(t)+1)*24*H-9*H,t+duration*MIN)
             path=a[i:i+(limit-t)//MIN]
             ex,ratio,carry,why,partial=resolve(s,price,path,False,rates)
-            yield dict(t=t,exit=ex,groups=groups,symbol=sym,rule=s.name,side=s.side,state=state,
+            row=dict(t=t,exit=ex,groups=groups,symbol=sym,rule=s.name,side=s.side,state=state,
                        entry=price,stop=s.stop,target=s.target,level=s.level,risk=risk,ratio=ratio,
                        carry=carry,reason=why,partial=partial)
+
+            if alternate:
+                row['alternate']=alternate(s,price,path,False,rates)
+            yield row
 
 def run(root):
     result={}
